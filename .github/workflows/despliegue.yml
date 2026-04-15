@@ -1,0 +1,16 @@
+name: Despliegue Automatico
+on:
+  push:
+    branches: ["main"] # Se activa al subir cambios a la rama main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Desplegar en GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: . # Sube todo el contenido de la carpeta actual
